@@ -13,8 +13,8 @@ namespace hrsk::graphics {
 
         template<typename T>
         [[nodiscard]] T getInstanceProcAddr(const VkInstance instance, const char *pName) const {
-            assert(vkGetInstanceProcAddr_ != nullptr);
-            auto function = reinterpret_cast<T>(vkGetInstanceProcAddr_(instance, pName));
+            assert(getInstanceProcAddr_ != nullptr);
+            auto function = reinterpret_cast<T>(getInstanceProcAddr_(instance, pName));
             if (!function) {
                 throw vulkan::UnknownVulkanFunctionException(pName);
             }
@@ -29,6 +29,6 @@ namespace hrsk::graphics {
         bool glfwInitialized_;
         const bool enableValidationLayers_;
 
-        PFN_vkGetInstanceProcAddr vkGetInstanceProcAddr_;
+        PFN_vkGetInstanceProcAddr getInstanceProcAddr_;
     };
 } // hrsk::graphics

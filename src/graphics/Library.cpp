@@ -10,7 +10,7 @@
 namespace hrsk::graphics {
     Library::Library(const bool enableValidationLayers) : glfwInitialized_(false),
                                                           enableValidationLayers_(enableValidationLayers),
-                                                          vkGetInstanceProcAddr_(nullptr) {
+                                                          getInstanceProcAddr_(nullptr) {
         if (!glfwInit()) {
             const char *reason;
             const char *description;
@@ -41,8 +41,8 @@ namespace hrsk::graphics {
             throw vulkan::VulkanException("vulkan is not supported");
         }
 
-        vkGetInstanceProcAddr_ = glfwGetInstanceProcAddress;
-        if (!vkGetInstanceProcAddr_) {
+        getInstanceProcAddr_ = glfwGetInstanceProcAddress;
+        if (!getInstanceProcAddr_) {
             throw vulkan::VulkanException("could not get vkGetInstanceProcAddr even though vulkan is supported");
         }
     }
