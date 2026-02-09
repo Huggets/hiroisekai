@@ -1,5 +1,5 @@
 #pragma once
-#include "../VulkanException.hpp"
+#include "VulkanException.hpp"
 
 namespace hrsk::graphics::vulkan {
     class UnknownVulkanFunctionException : public VulkanException {

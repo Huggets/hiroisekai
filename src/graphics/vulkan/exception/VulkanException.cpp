@@ -1,4 +1,4 @@
-#include "../VulkanException.hpp"
+#include "VulkanException.hpp"
 
 namespace hrsk::graphics::vulkan {
     VulkanException::VulkanException(const char *message) : message_(message) {

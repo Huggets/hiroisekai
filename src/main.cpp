@@ -3,6 +3,7 @@
 #include "Logger.hpp"
 #include "ProjectMetadata.hpp"
 #include "graphics/Engine.hpp"
+#include "graphics/vulkan/exception/VulkanException.hpp"
 
 int main() {
     hrsk::Logger::logInfo(std::format("{} version {}", hrsk::ProjectMetadata::name, hrsk::ProjectMetadata::version));
