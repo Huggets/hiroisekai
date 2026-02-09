@@ -16,14 +16,14 @@ namespace hrsk::graphics::vulkan {
         const auto enumeratePhysicalDevices = library.getInstanceProcAddr<PFN_vkEnumeratePhysicalDevices>(
             instance.vkInstance(), "vkEnumeratePhysicalDevices");
 
-        uint32_t deviceCount = 0;
-        assert(enumeratePhysicalDevices(instance.vkInstance(), &deviceCount, nullptr) == VK_SUCCESS);
+        uint32_t deviceCount;
+        enumeratePhysicalDevices(instance.vkInstance(), &deviceCount, nullptr);
         if (deviceCount == 0) {
             throw VulkanException("failed to find GPUs with Vulkan support");
         }
 
         std::vector<VkPhysicalDevice> devices(deviceCount);
-        assert(enumeratePhysicalDevices(instance.vkInstance(), &deviceCount, devices.data()) == VK_SUCCESS);
+        enumeratePhysicalDevices(instance.vkInstance(), &deviceCount, devices.data());
 
         return devices;
     }

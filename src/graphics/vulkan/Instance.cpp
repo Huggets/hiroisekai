@@ -92,15 +92,13 @@ namespace hrsk::graphics::vulkan {
                                                const std::vector<const char *> &enabledExtensions) {
         if (!enabledExtensions.empty()) {
             const auto enumerateInstanceExtensionProperties = library.getInstanceProcAddr<
-                PFN_vkEnumerateInstanceExtensionProperties>(
-                nullptr, "vkEnumerateInstanceExtensionProperties");
+                PFN_vkEnumerateInstanceExtensionProperties>(nullptr, "vkEnumerateInstanceExtensionProperties");
+
             uint32_t availableExtensionCount;
-            assert(enumerateInstanceExtensionProperties(
-                nullptr, &availableExtensionCount, nullptr) == VK_SUCCESS);
+            enumerateInstanceExtensionProperties(nullptr, &availableExtensionCount, nullptr);
 
             std::vector<VkExtensionProperties> availableExtensions(availableExtensionCount);
-            assert(enumerateInstanceExtensionProperties(
-                nullptr, &availableExtensionCount, availableExtensions.data()) == VK_SUCCESS);
+            enumerateInstanceExtensionProperties(nullptr, &availableExtensionCount, availableExtensions.data());
 
             for (const auto &extensionName: enabledExtensions) {
                 bool extensionFound = false;
@@ -124,13 +122,12 @@ namespace hrsk::graphics::vulkan {
                                            const std::vector<const char *> &enabledLayers) {
         if (!enabledLayers.empty()) {
             const auto enumerateInstanceLayerProperties = library.getInstanceProcAddr<
-                PFN_vkEnumerateInstanceLayerProperties>(
-                nullptr, "vkEnumerateInstanceLayerProperties");
+                PFN_vkEnumerateInstanceLayerProperties>(nullptr, "vkEnumerateInstanceLayerProperties");
             uint32_t availableLayerCount;
-            assert(enumerateInstanceLayerProperties(&availableLayerCount, nullptr) == VK_SUCCESS);
+            enumerateInstanceLayerProperties(&availableLayerCount, nullptr);
 
             std::vector<VkLayerProperties> availableLayers(availableLayerCount);
-            assert(enumerateInstanceLayerProperties(&availableLayerCount, availableLayers.data()) == VK_SUCCESS);
+            enumerateInstanceLayerProperties(&availableLayerCount, availableLayers.data());
 
             for (const auto &layerName: enabledLayers) {
                 bool layerFound = false;
@@ -215,7 +212,7 @@ namespace hrsk::graphics::vulkan {
         // Create the Vulkan instance and load the destroy function pointer
         destroyInstance_ = library.getInstanceProcAddr<PFN_vkDestroyInstance>(nullptr, "vkDestroyInstance");
 
-        assert(library.getInstanceProcAddr<PFN_vkCreateInstance>(nullptr, "vkCreateInstance")
-            (&createInfo, nullptr, &instance_) == VK_SUCCESS);
+        const auto createInstance = library.getInstanceProcAddr<PFN_vkCreateInstance>(nullptr, "vkCreateInstance");
+        createInstance(&createInfo, nullptr, &instance_);
     }
 } // hrsk::graphics::vulkan

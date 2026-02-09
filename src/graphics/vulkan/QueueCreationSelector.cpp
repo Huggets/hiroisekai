@@ -133,9 +133,9 @@ namespace hrsk::graphics::vulkan {
         if (!foundDedicatedComputeQueue) {
             computeFamily_ = graphicsFamily_;
 
-            constexpr auto requiredFlags = VK_QUEUE_GRAPHICS_BIT;
-            const auto selectedFlags = familyProperties[graphicsFamily_.index()].queueFlags & requiredFlags;
-            assert(selectedFlags == requiredFlags && "Selected graphics queue does not support compute");
+            assert(
+                (familyProperties[graphicsFamily_.index()].queueFlags & VK_QUEUE_GRAPHICS_BIT) == VK_QUEUE_GRAPHICS_BIT
+                && "Selected graphics queue does not support compute");
         }
     }
 
@@ -154,9 +154,10 @@ namespace hrsk::graphics::vulkan {
         if (!foundDedicatedTransferQueue) {
             transferFamily_ = computeFamily_;
 
-            constexpr auto requiredFlags = VK_QUEUE_COMPUTE_BIT | VK_QUEUE_TRANSFER_BIT;
-            const auto selectedFlags = familyProperties[computeFamily_.index()].queueFlags & requiredFlags;
-            assert(selectedFlags == requiredFlags && "Selected compute queue does not support transfer");
+            assert(
+                (familyProperties[computeFamily_.index()].queueFlags & (VK_QUEUE_COMPUTE_BIT | VK_QUEUE_TRANSFER_BIT))
+                == (VK_QUEUE_COMPUTE_BIT | VK_QUEUE_TRANSFER_BIT) &&
+                "Selected compute queue does not support transfer");
         }
     }
 } // hrsk::graphics::vulkan
