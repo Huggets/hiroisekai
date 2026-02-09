@@ -10,9 +10,9 @@ namespace hrsk::graphics::vulkan {
     Device::Device(const Library &library,
                    const Instance &instance,
                    const PhysicalDevice &physicalDevice) : device_(nullptr),
-                                                           graphicsQueue_(nullptr),
-                                                           computeQueue_(nullptr),
-                                                           transferQueue_(nullptr),
+                                                           graphicsQueue_(),
+                                                           computeQueue_(),
+                                                           transferQueue_(),
                                                            destroyDevice_(nullptr),
                                                            getDeviceProcAddr_(nullptr) {
         const auto createDevice = library.getInstanceProcAddr<PFN_vkCreateDevice>(
@@ -43,13 +43,12 @@ namespace hrsk::graphics::vulkan {
 
         // And use it to retrieve the function pointers for the functions we need
 
-        const auto getDeviceQueue = getDeviceProcAddr<PFN_vkGetDeviceQueue>("vkGetDeviceQueue");
         destroyDevice_ = getDeviceProcAddr<PFN_vkDestroyDevice>("vkDestroyDevice");
 
         // Retrieve the queues
-        getDeviceQueue(device_, queueCreationSelector.graphicsFamily().index(), 0, &graphicsQueue_);
-        getDeviceQueue(device_, queueCreationSelector.computeFamily().index(), 0, &computeQueue_);
-        getDeviceQueue(device_, queueCreationSelector.transferFamily().index(), 0, &transferQueue_);
+        graphicsQueue_ = Queue(*this, queueCreationSelector.graphicsFamily().index(), 0);
+        computeQueue_ = Queue(*this, queueCreationSelector.computeFamily().index(), 0);
+        transferQueue_ = Queue(*this, queueCreationSelector.transferFamily().index(), 0);
 
         Logger::logDebug("Vulkan logical device created successfully");
     }

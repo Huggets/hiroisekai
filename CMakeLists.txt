@@ -26,6 +26,8 @@ add_executable(hiroisekai src/main.cpp
         src/graphics/vulkan/QueueCreationSelector.hpp
         src/graphics/vulkan/QueueFamily.hpp
         src/graphics/vulkan/QueueFamily.cpp
+        src/graphics/vulkan/Queue.cpp
+        src/graphics/vulkan/Queue.hpp
 )
 find_package(glfw3 3.4 REQUIRED)
 find_package(Vulkan REQUIRED)

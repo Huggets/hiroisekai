@@ -2,6 +2,7 @@
 
 #include "../Library.hpp"
 #include "PhysicalDevice.hpp"
+#include "Queue.hpp"
 
 namespace hrsk::graphics::vulkan {
     class Device {
@@ -20,11 +21,15 @@ namespace hrsk::graphics::vulkan {
             return function;
         }
 
+        [[nodiscard]] VkDevice vkDevice() const {
+            return device_;
+        }
+
     private:
         VkDevice device_;
-        VkQueue graphicsQueue_;
-        VkQueue computeQueue_;
-        VkQueue transferQueue_;
+        Queue graphicsQueue_;
+        Queue computeQueue_;
+        Queue transferQueue_;
 
         PFN_vkDestroyDevice destroyDevice_;
         PFN_vkGetDeviceProcAddr getDeviceProcAddr_;
