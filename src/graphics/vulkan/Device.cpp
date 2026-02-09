@@ -13,12 +13,10 @@ namespace hrsk::graphics::vulkan {
                                                            graphicsQueue_(nullptr),
                                                            computeQueue_(nullptr),
                                                            transferQueue_(nullptr),
-                                                           destroyDevice_(nullptr) {
-        destroyDevice_ = library.getInstanceProcAddr<PFN_vkDestroyDevice>(instance.vkInstance(), "vkDestroyDevice");
+                                                           destroyDevice_(nullptr),
+                                                           getDeviceProcAddr_(nullptr) {
         const auto createDevice = library.getInstanceProcAddr<PFN_vkCreateDevice>(
             instance.vkInstance(), "vkCreateDevice");
-        const auto getDeviceQueue = library.getInstanceProcAddr<PFN_vkGetDeviceQueue>(
-            instance.vkInstance(), "vkGetDeviceQueue");
 
         const auto queueCreationSelector = QueueCreationSelector(library, physicalDevice);
         const auto queueInfos = queueCreationSelector.generateQueueCreateInfos();
@@ -38,6 +36,15 @@ namespace hrsk::graphics::vulkan {
         if (createDevice(physicalDevice.vkPhysicalDevice(), &createInfo, nullptr, &device_) != VK_SUCCESS) {
             throw VulkanException("failed to create device");
         }
+
+        // Device created, now we can retrieve the function pointers for device-level functions
+        getDeviceProcAddr_ = library.getInstanceProcAddr<PFN_vkGetDeviceProcAddr>(
+            instance.vkInstance(), "vkGetDeviceProcAddr");
+
+        // And use it to retrieve the function pointers for the functions we need
+
+        const auto getDeviceQueue = getDeviceProcAddr<PFN_vkGetDeviceQueue>("vkGetDeviceQueue");
+        destroyDevice_ = getDeviceProcAddr<PFN_vkDestroyDevice>("vkDestroyDevice");
 
         // Retrieve the queues
         getDeviceQueue(device_, queueCreationSelector.graphicsFamily().index(), 0, &graphicsQueue_);

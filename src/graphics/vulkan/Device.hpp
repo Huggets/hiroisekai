@@ -10,6 +10,16 @@ namespace hrsk::graphics::vulkan {
 
         ~Device() noexcept;
 
+        template<typename T>
+        [[nodiscard]] T getDeviceProcAddr(const char *name) const {
+            assert(getDeviceProcAddr_ != nullptr);
+            auto function = reinterpret_cast<T>(getDeviceProcAddr_(device_, name));
+            if (!function) {
+                throw UnknownVulkanFunctionException(name);
+            }
+            return function;
+        }
+
     private:
         VkDevice device_;
         VkQueue graphicsQueue_;
@@ -17,5 +27,6 @@ namespace hrsk::graphics::vulkan {
         VkQueue transferQueue_;
 
         PFN_vkDestroyDevice destroyDevice_;
+        PFN_vkGetDeviceProcAddr getDeviceProcAddr_;
     };
 } // hrsk::graphics::vulkan
