@@ -1,8 +1,8 @@
 #pragma once
 
 namespace hrsk::ProjectMetadata {
-    static constexpr const char* name = "@PROJECT_NAME@";
-    static constexpr const char* version = "@PROJECT_VERSION@";
+    static constexpr auto * name = "@PROJECT_NAME@";
+    static constexpr auto * version = "@PROJECT_VERSION@";
     static constexpr int version_major = @PROJECT_VERSION_MAJOR@;
     static constexpr int version_minor = @PROJECT_VERSION_MINOR@;
     static constexpr int version_patch = @PROJECT_VERSION_PATCH@;

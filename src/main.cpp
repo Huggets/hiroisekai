@@ -15,7 +15,7 @@ int main() {
         constexpr bool enableValidationLayers = false;
 #endif
 
-        hrsk::graphics::Engine graphics_engine(enableValidationLayers);
+        const hrsk::graphics::Engine graphics_engine(enableValidationLayers);
     } catch (const hrsk::graphics::vulkan::VulkanException &e) {
         hrsk::Logger::logError(std::format("Vulkan error: {}", e.what()));
     } catch (const std::exception &e) {

@@ -30,9 +30,16 @@ add_executable(hiroisekai src/main.cpp
         src/graphics/vulkan/CommandPool.hpp
         src/graphics/vulkan/Queue.cpp
         src/graphics/vulkan/Queue.hpp
+        src/graphics/vulkan/RenderPass.cpp
+        src/graphics/vulkan/RenderPass.hpp
+        src/graphics/Window.cpp
+        src/graphics/Window.hpp
+        src/graphics/vulkan/Pipeline.cpp
+        src/graphics/vulkan/Pipeline.hpp
 )
 find_package(glfw3 3.4 REQUIRED)
 find_package(Vulkan REQUIRED)
+find_package(glslang REQUIRED)
 # No need to link Vulkan explicitly as glfw handles it internally
 target_link_libraries(hiroisekai glfw)
 
@@ -81,3 +88,19 @@ if (ENABLE_VALGRIND)
         message(WARNING "Valgrind not found on PATH")
     endif ()
 endif ()
+
+# Add a custom command to compile each shader file into SPIR-V binary format
+file(GLOB SHADER_FILES "${CMAKE_SOURCE_DIR}/src/shaders/*.vert")
+foreach(SHADER_FILE ${SHADER_FILES})
+    get_filename_component(SHADER_NAME ${SHADER_FILE} NAME)
+    set(SPIRV_OUTPUT "${CMAKE_BINARY_DIR}/shaders/${SHADER_NAME}.spv")
+    add_custom_command(
+            OUTPUT ${SPIRV_OUTPUT}
+            COMMAND glslc ${SHADER_FILE} -o ${SPIRV_OUTPUT}
+            DEPENDS ${SHADER_FILE}
+            COMMENT "Compiling shader ${SHADER_NAME} to SPIR-V"
+    )
+    # Add the generated SPIR-V file as a dependency for the executable
+    add_custom_target(${SHADER_NAME}_spirv ALL DEPENDS ${SPIRV_OUTPUT})
+    add_dependencies(hiroisekai ${SHADER_NAME}_spirv)
+endforeach()

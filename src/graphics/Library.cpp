@@ -45,6 +45,9 @@ namespace hrsk::graphics {
         if (!getInstanceProcAddr_) {
             throw vulkan::VulkanException("could not get vkGetInstanceProcAddr even though vulkan is supported");
         }
+
+        // Tell GLFW not to create an OpenGL context, since we will be using Vulkan.
+        glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
     }
 
     Library::~Library() noexcept {
