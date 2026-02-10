@@ -11,8 +11,16 @@ namespace hrsk::graphics::vulkan {
 
         explicit Queue(const Device &device, uint32_t familyIndex, uint32_t index);
 
-        [[nodiscard]] VkQueue get() const {
+        [[nodiscard]] VkQueue vkQueue() const {
             return queue_;
+        }
+
+        [[nodiscard]] uint32_t familyIndex() const {
+            return familyIndex_;
+        }
+
+        [[nodiscard]] uint32_t index() const {
+            return index_;
         }
 
     private:

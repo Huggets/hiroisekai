@@ -26,6 +26,8 @@ add_executable(hiroisekai src/main.cpp
         src/graphics/vulkan/QueueCreationSelector.hpp
         src/graphics/vulkan/QueueFamily.hpp
         src/graphics/vulkan/QueueFamily.cpp
+        src/graphics/vulkan/CommandPool.cpp
+        src/graphics/vulkan/CommandPool.hpp
         src/graphics/vulkan/Queue.cpp
         src/graphics/vulkan/Queue.hpp
 )

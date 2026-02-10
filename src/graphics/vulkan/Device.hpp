@@ -25,6 +25,18 @@ namespace hrsk::graphics::vulkan {
             return device_;
         }
 
+        [[nodiscard]] const Queue &graphicsQueue() const {
+            return graphicsQueue_;
+        }
+
+        [[nodiscard]] const Queue &computeQueue() const {
+            return computeQueue_;
+        }
+
+        [[nodiscard]] const Queue &transferQueue() const {
+            return transferQueue_;
+        }
+
     private:
         VkDevice device_;
         Queue graphicsQueue_;
